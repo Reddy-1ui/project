@@ -1,4 +1,4 @@
-3e
+3c.
 import React, { useState } from 'react';
 
 function App() {
@@ -48,3 +48,86 @@ function App() {
 }
 
 export default App;
+3d.
+src///////////store.js
+
+import { configureStore, createSlice } from '@reduxjs/toolkit';
+
+const counterSlice = createSlice({
+    name: 'counter',
+
+    initialState: {
+        value: 0
+    },
+
+    reducers: {
+        increment: (state) => {
+            state.value += 1;
+        },
+
+        decrement: (state) => {
+            state.value -= 1;
+        }
+    }
+});
+
+export const { increment, decrement } = counterSlice.actions;
+
+const store = configureStore({
+    reducer: {
+        counter: counterSlice.reducer
+    }
+});
+
+export default store;
+src///////app.js
+
+import React from 'react';
+import { useSelector, useDispatch } from 'react-redux';
+
+import { increment, decrement } from './store';
+
+function App() {
+
+    const count = useSelector(
+        (state) => state.counter.value
+    );
+
+    const dispatch = useDispatch();
+
+    return (
+        <div>
+            <h1>Redux Counter App</h1>
+
+            <h2>Count: {count}</h2>
+
+            <button onClick={() => dispatch(increment())}>
+                Increment
+            </button>
+
+            <button onClick={() => dispatch(decrement())}>
+                Decrement
+            </button>
+        </div>
+    );
+}
+
+export default App;
+//src.index.js
+
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import { Provider } from 'react-redux';
+
+import App from './App';
+import store from './store';
+
+const root = ReactDOM.createRoot(
+    document.getElementById('root')
+);
+
+root.render(
+    <Provider store={store}>
+        <App />
+    </Provider>
+);
