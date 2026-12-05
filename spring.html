@@ -1,0 +1,237 @@
+File 1: Student.java (Model)
+
+package com.example.demo;
+
+public class Student {
+
+    private String name = "Prasad";
+
+    public String getName() {
+        return name;
+    }
+}
+
+
+
+File 2: HomeController.java (Controller)
+
+package com.example.demo;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+
+@Controller
+public class HomeController {
+
+    @GetMapping("/")
+    public String home(Model model) {
+
+        Student s = new Student();
+
+        model.addAttribute("name", s.getName());
+
+        return "home";
+    }
+}
+
+
+
+File 3: home.html (View)
+
+Save inside src/main/resources/templates/home.html.
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Spring MVC</title>
+</head>
+<body>
+
+    <h1>Welcome to Spring MVC</h1>
+
+    <h2 th:text="${name}"></h2>
+
+</body>
+</html>
+
+//2b...ajax
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AJAX Form</title>
+</head>
+<body>
+
+<h2>AJAX Student Form</h2>
+
+<form id="myForm">
+    Name:
+    <input type="text" id="name" required>
+    <br><br>
+
+    Email:
+    <input type="email" id="email" required>
+    <br><br>
+
+    <button type="submit">Submit</button>
+</form>
+
+<p id="result"></p>
+
+<script>
+document.getElementById("myForm").onsubmit = function(e) {
+    e.preventDefault();
+
+    let data = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value
+    };
+
+    fetch("https://jsonplaceholder.typicode.com/users", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => response.json())
+    .then(result => {
+        document.getElementById("result").innerHTML =
+            "Data Submitted Successfully! ID: " + result.id;
+    })
+    .catch(error => {
+        document.getElementById("result").innerHTML =
+            "Error occurred";
+    });
+};
+</script>
+
+</body>
+</html>
+////2c.cleint-server validation
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>jQuery Form Validation</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+<h2>Registration Form</h2>
+
+<form id="myForm">
+
+    Name:
+    <input type="text" id="name">
+    <br><br>
+
+    Email:
+    <input type="text" id="email">
+    <br><br>
+
+    Password:
+    <input type="password" id="password">
+    <br><br>
+
+    <button type="submit">Register</button>
+
+</form>
+
+<p id="result"></p>
+
+<script>
+$(document).ready(function() {
+
+    $("#myForm").submit(function(e) {
+        e.preventDefault();
+
+        let name = $("#name").val();
+        let email = $("#email").val();
+        let password = $("#password").val();
+
+        if(name == "" || email == "" || password == "") {
+            $("#result").text("All fields are required");
+        }
+        else if(!email.includes("@")) {
+            $("#result").text("Enter valid email");
+        }
+        else if(password.length < 6) {
+            $("#result").text("Password must be 6 characters");
+        }
+        else {
+            $("#result").text("Registration Successful");
+        }
+    });
+
+});
+</script>
+
+</body>
+</html>
+//2d.sliider.model.tabs
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>jQuery UI</title>
+
+    <link rel="stylesheet"
+    href="https://code.jquery.com/ui/1.14.1/themes/base/jquery-ui.css">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.min.js"></script>
+</head>
+<body>
+
+<h2>jQuery UI Components</h2>
+
+<h3>Slider</h3>
+<div id="slider"></div>
+
+<h3>Modal</h3>
+<button id="open">Open Modal</button>
+
+<div id="dialog" title="Welcome">
+    This is a Modal Dialog.
+</div>
+
+<h3>Tabs</h3>
+
+<div id="tabs">
+    <ul>
+        <li><a href="#tab1">HTML</a></li>
+        <li><a href="#tab2">CSS</a></li>
+        <li><a href="#tab3">JavaScript</a></li>
+    </ul>
+
+    <div id="tab1">HTML creates webpage structure.</div>
+    <div id="tab2">CSS styles webpages.</div>
+    <div id="tab3">JavaScript adds functionality.</div>
+</div>
+
+<script>
+$(document).ready(function() {
+
+    $("#slider").slider();
+
+    $("#dialog").dialog({
+        autoOpen: false
+    });
+
+    $("#open").click(function() {
+        $("#dialog").dialog("open");
+    });
+
+    $("#tabs").tabs();
+
+});
+</script>
+
+</body>
+</html>
+
